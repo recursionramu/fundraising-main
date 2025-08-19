@@ -3,6 +3,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { FiMenu, FiX } from "react-icons/fi";
+import { useRouter } from "next/router";
 
 // Motion transition config stays the same
 const transition = {
@@ -173,6 +174,7 @@ export const HoveredLink = ({ children, ...rest }: HoveredLinkProps) => (
 const Navbar = () => {
   const [active, setActive] = React.useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const router = useRouter();
 
   return (
     <Menu
@@ -183,8 +185,22 @@ const Navbar = () => {
       <MenuItem setActive={setActive} active={active} item="Home">{/* ... */}</MenuItem>
       <MenuItem setActive={setActive} active={active} item="Start a Fundraiser">{/* ... */}</MenuItem>
       <MenuItem setActive={setActive} active={active} item="Browse Fundraisers">{/* ... */}</MenuItem>
-      <MenuItem setActive={setActive} active={active} item="Login">{/* ... */}</MenuItem>
-      <MenuItem setActive={setActive} active={active} item="Sign Up">{/* ... */}</MenuItem>
+      <MenuItem setActive={setActive} active={active} item="Login">
+        <div
+          onClick={() => router.push("/Login")}
+          style={{ cursor: "pointer" }}
+        >
+          Login
+        </div>
+      </MenuItem>
+      <MenuItem setActive={setActive} active={active} item="Sign Up">
+        <div
+          onClick={() => router.push("/signup")}
+          style={{ cursor: "pointer" }}
+        >
+          Sign Up
+        </div>
+      </MenuItem>
       <MenuItem setActive={setActive} active={active} item="Admin">
         <div style={{ cursor: "pointer" }}>Super Admin</div>
         <div style={{ cursor: "pointer" }}>General Admin</div>
