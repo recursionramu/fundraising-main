@@ -20,7 +20,6 @@ import {
 } from "@tabler/icons-react";
 import Footer from "../../Components/Footer";
 
-
 const links = [
   { label: "Overview", href: "/dashboard", icon: <IconHome /> },
   { label: "Profile", href: "/dashboard/profile", icon: <IconUser /> },
@@ -30,13 +29,11 @@ const links = [
   { label: "Start Fundraiser", href: "/dashboard/start-fundraiser", icon: <IconPlus /> },
 ];
 
-
 const logoutLink = {
   label: "Logout",
-  href: "/logout",
+  href: "/",
   icon: <IconLogout />,
 };
-
 
 // Sample withdrawal history
 const withdrawalHistory = [
@@ -78,7 +75,6 @@ const withdrawalHistory = [
   }
 ];
 
-
 // Sample refund requests
 const refundRequests = [
   {
@@ -110,7 +106,6 @@ const refundRequests = [
   }
 ];
 
-
 const WithdrawPage = () => {
   const [activeTab, setActiveTab] = useState("withdraw");
   const [withdrawAmount, setWithdrawAmount] = useState("");
@@ -123,11 +118,9 @@ const WithdrawPage = () => {
   const [paypalEmail, setPaypalEmail] = useState("");
   const [stripeAccount, setStripeAccount] = useState("");
 
-
   const availableBalance = 12500; // Sample balance
   const pendingAmount = 1800;
   const totalRaised = 15600;
-
 
   const handleWithdraw = (e: React.FormEvent) => {
     e.preventDefault();
@@ -141,12 +134,10 @@ const WithdrawPage = () => {
     alert("Withdrawal request submitted successfully!");
   };
 
-
   const handleRefundAction = (refundId: number, action: "approve" | "reject") => {
     console.log(`${action} refund:`, refundId);
     alert(`Refund ${action}d successfully!`);
   };
-
 
   const getStatusColor = (status: string) => {
     switch (status.toLowerCase()) {
@@ -162,7 +153,6 @@ const WithdrawPage = () => {
         return "text-gray-600 bg-gray-100";
     }
   };
-
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-orange-300 to-white flex flex-col">
@@ -183,19 +173,17 @@ const WithdrawPage = () => {
           </Sidebar>
         </div>
 
-
         {/* Main Content */}
         <main className="flex-grow pb-40 px-4 md:px-10 pt-0 flex flex-col">
           <div className="max-w-6xl w-full mx-auto">
-            <h1 className="text-3xl font-bold text-gray-800 mb-6">Withdraw & Refunds</h1>
-
+            <h1 className="text-3xl font-bold text-orange-900 mb-6">Withdraw & Refunds</h1>
 
             {/* Balance Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
               <div className="bg-white rounded-lg shadow-md p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-700 mb-2">Available Balance</h3>
+                    <h3 className="text-lg font-semibold text-orange-800 mb-2">Available Balance</h3>
                     <p className="text-3xl font-bold text-green-600">${availableBalance.toLocaleString()}</p>
                   </div>
                   <IconWallet className="w-8 h-8 text-green-500" />
@@ -204,7 +192,7 @@ const WithdrawPage = () => {
               <div className="bg-white rounded-lg shadow-md p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-700 mb-2">Pending Amount</h3>
+                    <h3 className="text-lg font-semibold text-orange-800 mb-2">Pending Amount</h3>
                     <p className="text-3xl font-bold text-yellow-600">${pendingAmount.toLocaleString()}</p>
                   </div>
                   <IconRefresh className="w-8 h-8 text-yellow-500" />
@@ -213,14 +201,13 @@ const WithdrawPage = () => {
               <div className="bg-white rounded-lg shadow-md p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-700 mb-2">Total Raised</h3>
+                    <h3 className="text-lg font-semibold text-orange-800 mb-2">Total Raised</h3>
                     <p className="text-3xl font-bold text-blue-600">${totalRaised.toLocaleString()}</p>
                   </div>
                   <IconCoinFilled className="w-8 h-8 text-blue-500" />
                 </div>
               </div>
             </div>
-
 
             {/* Tabs */}
             <div className="bg-white rounded-lg shadow-md mb-6">
@@ -230,7 +217,7 @@ const WithdrawPage = () => {
                     onClick={() => setActiveTab("withdraw")}
                     className={`py-4 px-1 border-b-2 font-medium text-sm ${
                       activeTab === "withdraw"
-                        ? "border-blue-500 text-blue-600"
+                        ? "border-orange-500 text-orange-600"
                         : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
                     }`}
                   >
@@ -240,7 +227,7 @@ const WithdrawPage = () => {
                     onClick={() => setActiveTab("history")}
                     className={`py-4 px-1 border-b-2 font-medium text-sm ${
                       activeTab === "history"
-                        ? "border-blue-500 text-blue-600"
+                        ? "border-orange-500 text-orange-600"
                         : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
                     }`}
                   >
@@ -250,7 +237,7 @@ const WithdrawPage = () => {
                     onClick={() => setActiveTab("refunds")}
                     className={`py-4 px-1 border-b-2 font-medium text-sm ${
                       activeTab === "refunds"
-                        ? "border-blue-500 text-blue-600"
+                        ? "border-orange-500 text-orange-600"
                         : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
                     }`}
                   >
@@ -259,38 +246,36 @@ const WithdrawPage = () => {
                 </nav>
               </div>
 
-
               <div className="p-6">
                 {/* Withdraw Funds Tab */}
                 {activeTab === "withdraw" && (
                   <div className="max-w-2xl">
-                    <h2 className="text-xl font-semibold text-gray-800 mb-6">Request Withdrawal</h2>
-                    
+                    <h2 className="text-xl font-semibold text-orange-900 mb-6">Request Withdrawal</h2>
+
                     <form onSubmit={handleWithdraw} className="space-y-6">
                       {/* Amount */}
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                        <label className="block text-sm font-medium text-orange-900 mb-2">
                           Withdrawal Amount ($)
                         </label>
                         <input
                           type="number"
                           value={withdrawAmount}
                           onChange={(e) => setWithdrawAmount(e.target.value)}
-                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-black text-black"
+                          className="w-full px-4 py-2 border border-orange-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400 placeholder:text-black text-black"
                           placeholder="Enter amount"
                           min="1"
                           max={availableBalance}
                           required
                         />
-                        <p className="text-sm text-gray-500 mt-1">
+                        <p className="text-sm text-orange-600 mt-1">
                           Available: ${availableBalance.toLocaleString()}
                         </p>
                       </div>
 
-
                       {/* Payment Method */}
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                        <label className="block text-sm font-medium text-orange-900 mb-2">
                           Payment Method
                         </label>
                         <div className="space-y-3">
@@ -301,9 +286,9 @@ const WithdrawPage = () => {
                               value="bank"
                               checked={selectedMethod === "bank"}
                               onChange={(e) => setSelectedMethod(e.target.value)}
-                              className="text-blue-500"
+                              className="text-orange-500"
                             />
-                            <IconBan className="w-5 h-5 text-gray-600" />
+                            <IconBan className="w-5 h-5 text-orange-700" />
                             <span className="text-black">Bank Transfer</span>
                           </label>
                           <label className="flex items-center space-x-3 cursor-pointer">
@@ -313,9 +298,9 @@ const WithdrawPage = () => {
                               value="paypal"
                               checked={selectedMethod === "paypal"}
                               onChange={(e) => setSelectedMethod(e.target.value)}
-                              className="text-blue-500"
+                              className="text-orange-500"
                             />
-                            <IconCreditCard className="w-5 h-5 text-gray-600" />
+                            <IconCreditCard className="w-5 h-5 text-orange-700" />
                             <span className="text-black">PayPal</span>
                           </label>
                           <label className="flex items-center space-x-3 cursor-pointer">
@@ -325,54 +310,53 @@ const WithdrawPage = () => {
                               value="stripe"
                               checked={selectedMethod === "stripe"}
                               onChange={(e) => setSelectedMethod(e.target.value)}
-                              className="text-blue-500"
+                              className="text-orange-500"
                             />
-                            <IconWallet className="w-5 h-5 text-gray-600" />
+                            <IconWallet className="w-5 h-5 text-orange-700" />
                             <span className="text-black">Stripe</span>
                           </label>
                         </div>
                       </div>
 
-
                       {/* Method-specific fields */}
                       {selectedMethod === "bank" && (
-                        <div className="space-y-4 p-4 bg-gray-50 rounded-lg">
+                        <div className="space-y-4 p-4 bg-orange-50 rounded-lg">
                           <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">
+                            <label className="block text-sm font-medium text-orange-900 mb-2">
                               Account Name
                             </label>
                             <input
                               type="text"
                               value={bankDetails.accountName}
                               onChange={(e) => setBankDetails({...bankDetails, accountName: e.target.value})}
-                              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-black text-black"
+                              className="w-full px-4 py-2 border border-orange-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400 placeholder:text-black text-black"
                               placeholder="Account holder name"
                               required
                             />
                           </div>
                           <div className="grid grid-cols-2 gap-4">
                             <div>
-                              <label className="block text-sm font-medium text-gray-700 mb-2">
+                              <label className="block text-sm font-medium text-orange-900 mb-2">
                                 Account Number
                               </label>
                               <input
                                 type="text"
                                 value={bankDetails.accountNumber}
                                 onChange={(e) => setBankDetails({...bankDetails, accountNumber: e.target.value})}
-                                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-black text-black"
+                                className="w-full px-4 py-2 border border-orange-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400 placeholder:text-black text-black"
                                 placeholder="Account number"
                                 required
                               />
                             </div>
                             <div>
-                              <label className="block text-sm font-medium text-gray-700 mb-2">
+                              <label className="block text-sm font-medium text-orange-900 mb-2">
                                 Routing Number
                               </label>
                               <input
                                 type="text"
                                 value={bankDetails.routingNumber}
                                 onChange={(e) => setBankDetails({...bankDetails, routingNumber: e.target.value})}
-                                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-black text-black"
+                                className="w-full px-4 py-2 border border-orange-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400 placeholder:text-black text-black"
                                 placeholder="Routing number"
                                 required
                               />
@@ -381,45 +365,42 @@ const WithdrawPage = () => {
                         </div>
                       )}
 
-
                       {selectedMethod === "paypal" && (
-                        <div className="p-4 bg-gray-50 rounded-lg">
-                          <label className="block text-sm font-medium text-gray-700 mb-2">
+                        <div className="p-4 bg-orange-50 rounded-lg">
+                          <label className="block text-sm font-medium text-orange-900 mb-2">
                             PayPal Email
                           </label>
                           <input
                             type="email"
                             value={paypalEmail}
                             onChange={(e) => setPaypalEmail(e.target.value)}
-                            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-black text-black"
+                            className="w-full px-4 py-2 border border-orange-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400 placeholder:text-black text-black"
                             placeholder="your-email@paypal.com"
                             required
                           />
                         </div>
                       )}
 
-
                       {selectedMethod === "stripe" && (
-                        <div className="p-4 bg-gray-50 rounded-lg">
-                          <label className="block text-sm font-medium text-gray-700 mb-2">
+                        <div className="p-4 bg-orange-50 rounded-lg">
+                          <label className="block text-sm font-medium text-orange-900 mb-2">
                             Stripe Account ID
                           </label>
                           <input
                             type="text"
                             value={stripeAccount}
                             onChange={(e) => setStripeAccount(e.target.value)}
-                            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-black text-black"
+                            className="w-full px-4 py-2 border border-orange-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400 placeholder:text-black text-black"
                             placeholder="acct_xxxxxxxxxxxxx"
                             required
                           />
                         </div>
                       )}
 
-
                       {/* Submit Button */}
                       <button
                         type="submit"
-                        className="w-full bg-blue-500 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-600 transition-colors"
+                        className="w-full bg-gradient-to-r from-orange-500 to-orange-400 text-white py-3 px-6 rounded-lg font-semibold hover:from-orange-600 hover:to-orange-500 transition-colors"
                       >
                         Request Withdrawal
                       </button>
@@ -427,51 +408,50 @@ const WithdrawPage = () => {
                   </div>
                 )}
 
-
                 {/* Withdrawal History Tab */}
                 {activeTab === "history" && (
                   <div>
-                    <h2 className="text-xl font-semibold text-gray-800 mb-6">Withdrawal History</h2>
+                    <h2 className="text-xl font-semibold text-orange-900 mb-6">Withdrawal History</h2>
                     <div className="overflow-x-auto">
                       <table className="min-w-full divide-y divide-gray-200">
-                        <thead className="bg-gray-50">
+                        <thead className="bg-orange-50">
                           <tr>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th className="px-6 py-3 text-left text-xs font-medium text-orange-800 uppercase tracking-wider">
                               Date
                             </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th className="px-6 py-3 text-left text-xs font-medium text-orange-800 uppercase tracking-wider">
                               Amount
                             </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th className="px-6 py-3 text-left text-xs font-medium text-orange-800 uppercase tracking-wider">
                               Method
                             </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th className="px-6 py-3 text-left text-xs font-medium text-orange-800 uppercase tracking-wider">
                               Account
                             </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th className="px-6 py-3 text-left text-xs font-medium text-orange-800 uppercase tracking-wider">
                               Campaign
                             </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th className="px-6 py-3 text-left text-xs font-medium text-orange-800 uppercase tracking-wider">
                               Status
                             </th>
                           </tr>
                         </thead>
-                        <tbody className="bg-white divide-y divide-gray-200">
+                        <tbody className="bg-white divide-y divide-orange-200">
                           {withdrawalHistory.map((withdrawal) => (
-                            <tr key={withdrawal.id} className="hover:bg-gray-50">
-                              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                            <tr key={withdrawal.id} className="hover:bg-orange-50">
+                              <td className="px-6 py-4 whitespace-nowrap text-sm text-orange-900">
                                 {new Date(withdrawal.date).toLocaleDateString()}
                               </td>
-                              <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                              <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-orange-900">
                                 ${withdrawal.amount.toLocaleString()}
                               </td>
-                              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                              <td className="px-6 py-4 whitespace-nowrap text-sm text-orange-900">
                                 {withdrawal.method}
                               </td>
-                              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                              <td className="px-6 py-4 whitespace-nowrap text-sm text-orange-900">
                                 {withdrawal.account}
                               </td>
-                              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                              <td className="px-6 py-4 whitespace-nowrap text-sm text-orange-900">
                                 {withdrawal.campaign}
                               </td>
                               <td className="px-6 py-4 whitespace-nowrap">
@@ -487,54 +467,53 @@ const WithdrawPage = () => {
                   </div>
                 )}
 
-
                 {/* Refund Requests Tab */}
                 {activeTab === "refunds" && (
                   <div>
-                    <h2 className="text-xl font-semibold text-gray-800 mb-6">Refund Requests</h2>
+                    <h2 className="text-xl font-semibold text-orange-900 mb-6">Refund Requests</h2>
                     <div className="overflow-x-auto">
                       <table className="min-w-full divide-y divide-gray-200">
-                        <thead className="bg-gray-50">
+                        <thead className="bg-orange-50">
                           <tr>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th className="px-6 py-3 text-left text-xs font-medium text-orange-800 uppercase tracking-wider">
                               Date
                             </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th className="px-6 py-3 text-left text-xs font-medium text-orange-800 uppercase tracking-wider">
                               Donor
                             </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th className="px-6 py-3 text-left text-xs font-medium text-orange-800 uppercase tracking-wider">
                               Amount
                             </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th className="px-6 py-3 text-left text-xs font-medium text-orange-800 uppercase tracking-wider">
                               Campaign
                             </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th className="px-6 py-3 text-left text-xs font-medium text-orange-800 uppercase tracking-wider">
                               Reason
                             </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th className="px-6 py-3 text-left text-xs font-medium text-orange-800 uppercase tracking-wider">
                               Status
                             </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th className="px-6 py-3 text-left text-xs font-medium text-orange-800 uppercase tracking-wider">
                               Actions
                             </th>
                           </tr>
                         </thead>
-                        <tbody className="bg-white divide-y divide-gray-200">
+                        <tbody className="bg-white divide-y divide-orange-200">
                           {refundRequests.map((refund) => (
-                            <tr key={refund.id} className="hover:bg-gray-50">
-                              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                            <tr key={refund.id} className="hover:bg-orange-50">
+                              <td className="px-6 py-4 whitespace-nowrap text-sm text-orange-900">
                                 {new Date(refund.date).toLocaleDateString()}
                               </td>
-                              <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                              <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-orange-900">
                                 {refund.donorName}
                               </td>
-                              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                              <td className="px-6 py-4 whitespace-nowrap text-sm text-orange-900">
                                 ${refund.amount.toLocaleString()}
                               </td>
-                              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                              <td className="px-6 py-4 whitespace-nowrap text-sm text-orange-900">
                                 {refund.campaign}
                               </td>
-                              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                              <td className="px-6 py-4 whitespace-nowrap text-sm text-orange-900">
                                 {refund.reason}
                               </td>
                               <td className="px-6 py-4 whitespace-nowrap">
@@ -570,15 +549,14 @@ const WithdrawPage = () => {
               </div>
             </div>
 
-
             {/* Information Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
+              <div className="bg-orange-50 border border-orange-200 rounded-lg p-6">
                 <div className="flex items-start space-x-3">
-                  <IconInfoCircle className="w-6 h-6 text-blue-500 mt-1" />
+                  <IconInfoCircle className="w-6 h-6 text-orange-500 mt-1" />
                   <div>
-                    <h3 className="text-lg font-semibold text-blue-900 mb-2">Withdrawal Information</h3>
-                    <ul className="text-sm text-blue-800 space-y-1">
+                    <h3 className="text-lg font-semibold text-orange-900 mb-2">Withdrawal Information</h3>
+                    <ul className="text-sm text-orange-800 space-y-1">
                       <li>• Minimum withdrawal: $50</li>
                       <li>• Processing time: 3-5 business days</li>
                       <li>• Bank transfers may take 1-3 days</li>
@@ -587,7 +565,6 @@ const WithdrawPage = () => {
                   </div>
                 </div>
               </div>
-
 
               <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6">
                 <div className="flex items-start space-x-3">
@@ -608,11 +585,9 @@ const WithdrawPage = () => {
         </main>
       </div>
 
-
       <Footer />
     </div>
   );
 };
-
 
 export default WithdrawPage;

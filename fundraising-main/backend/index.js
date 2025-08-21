@@ -71,6 +71,27 @@ app.post('/api/fundraisers', upload.single('image'), async (req, res) => {
   }
 });
 
+// Add this GET route below the POST route
+app.get('/api/fundraisers', async (req, res) => {
+  try {
+    const fundraisers = await Fundraiser.find().sort({ createdAt: -1 });
+    res.json(fundraisers);
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to fetch fundraisers' });
+  }
+});
+
+// New route to get a single fundraiser by ID
+app.get('/api/fundraisers/:id', async (req, res) => {
+  try {
+    const fundraiser = await Fundraiser.findById(req.params.id);
+    if (!fundraiser) return res.status(404).json({ error: "Not found" });
+    res.json(fundraiser);
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to fetch fundraiser' });
+  }
+});
+
 // Routes for Auth and Profile
 const authRoutes = require('./routes/auth');
 const profileRoutes = require('./routes/profile');

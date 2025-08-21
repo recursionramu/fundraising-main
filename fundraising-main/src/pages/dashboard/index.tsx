@@ -21,7 +21,7 @@ const links = [
 
 const logoutLink = {
   label: "Logout",
-  href: "/logout",
+  href: "/",
   icon: <IconLogout />,
 };
 

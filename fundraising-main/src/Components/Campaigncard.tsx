@@ -1,12 +1,12 @@
-
-
 import React from "react";
+import { useRouter } from "next/router";
 
 type CampaignCardProps = {
   title: string;
   amountRaised: number;
   image: string;
   goal: number;
+  id: string; // <-- Add id prop
 };
 
 const CampaignCard: React.FC<CampaignCardProps> = ({
@@ -14,18 +14,28 @@ const CampaignCard: React.FC<CampaignCardProps> = ({
   amountRaised,
   image,
   goal,
+  id, // <-- Add id prop
 }) => {
+  const router = useRouter();
   const percentageRaised = Math.min((amountRaised / goal) * 100, 100);
 
   return (
-    <div className="bg-white rounded-xl shadow p-4 w-full max-w-xs">
+    <div className="bg-white rounded-lg shadow p-4">
       <img
-        src={image}
+        src={
+          image
+            ? image.startsWith("http")
+              ? image
+              : `http://localhost:5000${image}`
+            : "/images/default.jpg"
+        }
         alt={title}
-        className="rounded-md w-full h-48 object-cover mb-4"
+        className="w-full h-40 object-cover rounded-md mb-4"
       />
-      <h3 className="text-lg font-bold text-black border-b-2 border-black pb-2 mb-2">{title}</h3>
-      <p className="text-sm text-gray-600 mb-2">${amountRaised.toLocaleString()} raised</p>
+      <h3 className="text-xl font-extrabold mb-2 text-black">{title}</h3>
+      <p className="text-sm text-gray-600 mb-2">
+        Raised: Rs {amountRaised.toLocaleString()} / Goal: Rs {goal.toLocaleString()}
+      </p>
 
       <div className="w-full bg-gray-200 rounded-full h-2.5 mb-4">
         <div
@@ -34,7 +44,10 @@ const CampaignCard: React.FC<CampaignCardProps> = ({
         />
       </div>
 
-      <button className="w-full bg-orange-500 text-white py-2 rounded-md font-medium">
+      <button
+        className="w-full bg-orange-500 text-white py-2 rounded-md font-medium"
+        onClick={() => router.push(`/dashboard/donate?id=${id}`)}
+      >
         Donate
       </button>
     </div>

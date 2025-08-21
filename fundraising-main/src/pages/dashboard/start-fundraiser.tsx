@@ -13,7 +13,6 @@ import {
 } from "@tabler/icons-react";
 import Footer from "../../Components/Footer";
 
-
 const links = [
   { label: "Overview", href: "/dashboard", icon: <IconHome /> },
   { label: "Profile", href: "/dashboard/profile", icon: <IconUser /> },
@@ -23,13 +22,11 @@ const links = [
   { label: "Start Fundraiser", href: "/dashboard/start-fundraiser", icon: <IconPlus /> },
 ];
 
-
 const logoutLink = {
   label: "Logout",
-  href: "/logout",
+  href: "/",
   icon: <IconLogout />,
 };
-
 
 const CATEGORIES = [
   "Medical & Health",
@@ -42,7 +39,6 @@ const CATEGORIES = [
   "Environment",
   "Other"
 ];
-
 
 const StartFundraiserPage = () => {
   const [formData, setFormData] = useState({
@@ -57,7 +53,6 @@ const StartFundraiserPage = () => {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({
@@ -65,7 +60,6 @@ const StartFundraiserPage = () => {
       [name]: value
     }));
   };
-
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -82,11 +76,9 @@ const StartFundraiserPage = () => {
     }
   };
 
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
-
 
     try {
       const data = new FormData();
@@ -100,13 +92,10 @@ const StartFundraiserPage = () => {
         data.append("image", formData.image);
       }
 
-
       const res = await fetch("http://localhost:5000/api/fundraisers", {
-       method: "POST",
-       body: data
-       });
-
-
+        method: "POST",
+        body: data
+      });
 
       if (!res.ok) {
         const err = await res.json();
@@ -131,7 +120,6 @@ const StartFundraiserPage = () => {
     }
   };
 
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-orange-300 to-white flex flex-col">
       <div className="flex flex-1 min-h-screen">
@@ -151,12 +139,10 @@ const StartFundraiserPage = () => {
           </Sidebar>
         </div>
 
-
         {/* Main Content */}
         <main className="flex-grow pb-0 px-4 md:px-10 pt-2 flex flex-col">
           <div className="max-w-4xl w-full mx-auto">
             <h1 className="text-3xl font-bold text-gray-800 mb-6 pt-0">Start a Fundraiser</h1>
-
 
             <div className="bg-white rounded-lg shadow-md p-8">
               <form onSubmit={handleSubmit} className="space-y-6" encType="multipart/form-data">
@@ -174,7 +160,7 @@ const StartFundraiserPage = () => {
                       name="title"
                       value={formData.title}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-black text-black"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 placeholder:text-black text-black"
                       placeholder="Enter your campaign title"
                       required
                     />
@@ -188,7 +174,7 @@ const StartFundraiserPage = () => {
                         name="category"
                         value={formData.category}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-black text-black"
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 placeholder:text-black text-black"
                         required
                       >
                         <option value="">Select a category</option>
@@ -199,14 +185,14 @@ const StartFundraiserPage = () => {
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Fundraising Goal ($) *
+                        Fundraising Goal (Rs) *
                       </label>
                       <input
                         type="number"
                         name="goal"
                         value={formData.goal}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-black text-black"
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 placeholder:text-black text-black"
                         placeholder="0.00"
                         min="1"
                         required
@@ -222,7 +208,7 @@ const StartFundraiserPage = () => {
                       name="endDate"
                       value={formData.endDate}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-black text-black"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 placeholder:text-black text-black"
                       required
                     />
                   </div>
@@ -255,7 +241,7 @@ const StartFundraiserPage = () => {
                       <div className="space-y-4">
                         <IconPhoto className="w-12 h-12 text-gray-400 mx-auto" />
                         <div>
-                          <label className="cursor-pointer bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors">
+                          <label className="cursor-pointer bg-gradient-to-r from-orange-500 to-orange-400 text-white px-4 py-2 rounded-lg hover:from-orange-600 hover:to-orange-500 transition-colors">
                             <IconUpload className="w-4 h-4 inline mr-2" />
                             Upload Image
                             <input
@@ -287,7 +273,7 @@ const StartFundraiserPage = () => {
                       value={formData.description}
                       onChange={handleInputChange}
                       rows={3}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-black text-black"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 placeholder:text-black text-black"
                       placeholder="Brief description of your campaign (max 200 characters)"
                       maxLength={200}
                       required
@@ -305,7 +291,7 @@ const StartFundraiserPage = () => {
                       value={formData.story}
                       onChange={handleInputChange}
                       rows={6}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-black text-black"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 placeholder:text-black text-black"
                       placeholder="Tell your story. Why are you fundraising? What will the funds be used for?"
                       required
                     />
@@ -315,7 +301,7 @@ const StartFundraiserPage = () => {
                 <div className="pt-6 border-t border-gray-200">
                   <button
                     type="submit"
-                    className="w-full bg-blue-500 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-600 transition-colors"
+                    className="w-full bg-gradient-to-r from-orange-500 to-orange-400 text-white py-3 px-6 rounded-lg font-semibold hover:from-orange-600 hover:to-orange-500 transition-colors"
                     disabled={submitting}
                   >
                     {submitting ? "Creating..." : "Create Fundraiser"}
@@ -330,6 +316,5 @@ const StartFundraiserPage = () => {
     </div>
   );
 };
-
 
 export default StartFundraiserPage;

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Sidebar, { SidebarBody, SidebarLink } from "../../Components/sidebar";
 import {
   IconHome,
@@ -15,6 +15,7 @@ import {
   IconEye
 } from "@tabler/icons-react";
 import Footer from "../../Components/Footer";
+import CampaignCard from "../../Components/Campaigncard";
 
 
 const links = [
@@ -29,7 +30,7 @@ const links = [
 
 const logoutLink = {
   label: "Logout",
-  href: "/logout",
+  href: "/",
   icon: <IconLogout />,
 };
 
@@ -128,9 +129,23 @@ const BrowseFundraiserPage = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All Categories");
   const [sortBy, setSortBy] = useState("featured");
+  const [fundraisers, setFundraisers] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
 
-  const filteredFundraisers = sampleFundraisers.filter(fundraiser => {
+  useEffect(() => {
+    async function fetchFundraisers() {
+      setLoading(true);
+      const res = await fetch("http://localhost:5000/api/fundraisers");
+      const data = await res.json();
+      setFundraisers(data);
+      setLoading(false);
+    }
+    fetchFundraisers();
+  }, []);
+
+
+  const filteredFundraisers = fundraisers.filter(fundraiser => {
     const matchesSearch = fundraiser.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          fundraiser.description.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = selectedCategory === "All Categories" || fundraiser.category === selectedCategory;
@@ -237,83 +252,14 @@ const BrowseFundraiserPage = () => {
             {/* Fundraisers Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {sortedFundraisers.map((fundraiser) => (
-                <div key={fundraiser.id} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-                  {/* Image */}
-                  <div className="relative">
-                    <img
-                      src={fundraiser.image}
-                      alt={fundraiser.title}
-                      className="w-full h-48 object-cover"
-                    />
-                    {fundraiser.featured && (
-                      <div className="absolute top-2 left-2 bg-orange-500 text-white px-2 py-1 rounded-full text-xs font-semibold">
-                        Featured
-                      </div>
-                    )}
-                    <div className="absolute top-2 right-2 flex space-x-1">
-                      <button className="bg-white bg-opacity-80 p-1 rounded-full hover:bg-opacity-100 transition-colors">
-                        <IconHeart className="w-4 h-4 text-gray-600" />
-                      </button>
-                      <button className="bg-white bg-opacity-80 p-1 rounded-full hover:bg-opacity-100 transition-colors">
-                        <IconShare className="w-4 h-4 text-gray-600" />
-                      </button>
-                    </div>
-                  </div>
-
-
-                  {/* Content */}
-                  <div className="p-6">
-                    <div className="mb-2">
-                      <span className="text-xs text-blue-600 font-semibold uppercase tracking-wide">
-                        {fundraiser.category}
-                      </span>
-                    </div>
-                    
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
-                      {fundraiser.title}
-                    </h3>
-                    
-                    <p className="text-sm text-gray-600 mb-4 line-clamp-2">
-                      {fundraiser.description}
-                    </p>
-
-
-                    {/* Progress Bar */}
-                    <div className="mb-4">
-                      <div className="flex justify-between text-sm text-gray-600 mb-1">
-                        <span>${fundraiser.raised.toLocaleString()} raised</span>
-                        <span>${fundraiser.goal.toLocaleString()} goal</span>
-                      </div>
-                      <div className="w-full bg-gray-200 rounded-full h-2">
-                        <div
-                          className="bg-blue-500 h-2 rounded-full"
-                          style={{ width: `${Math.min((fundraiser.raised / fundraiser.goal) * 100, 100)}%` }}
-                        />
-                      </div>
-                    </div>
-
-
-                    {/* Stats */}
-                    <div className="flex justify-between items-center mb-4 text-sm text-gray-500">
-                      <span>by {fundraiser.organizer}</span>
-                      <span>{fundraiser.daysLeft} days left</span>
-                    </div>
-
-
-                    {/* Actions */}
-                    <div className="flex space-x-2">
-                      <button
-                        onClick={() => handleDonate(fundraiser.id)}
-                        className="flex-1 bg-blue-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-blue-600 transition-colors"
-                      >
-                        Donate Now
-                      </button>
-                      <button className="px-3 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
-                        <IconEye className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
+                <CampaignCard
+                  key={fundraiser._id}
+                  id={fundraiser._id}
+                  title={fundraiser.title}
+                  amountRaised={Number(fundraiser.raised || 0)}
+                  image={fundraiser.imageUrl} // this is fine if your backend uses imageUrl
+                  goal={Number(fundraiser.goal || 0)}
+                />
               ))}
             </div>
 
